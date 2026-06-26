@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prendre rendez-vous – Terres d'Asgard</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f0f3f6;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+  .card {
+    background: #ffffff;
+    max-width: 520px;
+    width: 100%;
+    border-top: 4px solid #5a7d9a;
+  }
+  .hero {
+    width: 100%;
+    display: block;
+    height: auto;
+  }
+  .content { padding: 32px; }
+  .label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.25em;
+    color: #5a7d9a;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  h1 {
+    font-size: 24px;
+    font-weight: 700;
+    color: #111820;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    margin-bottom: 10px;
+  }
+  .subtitle {
+    font-size: 14px;
+    color: #3d4f5d;
+    line-height: 1.6;
+    margin-bottom: 28px;
+  }
+
+  .field-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #111820;
+    margin-bottom: 8px;
+  }
+  input[type="date"] {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #d8e2ea;
+    background: #f7f9fb;
+    font-size: 15px;
+    color: #111820;
+    font-family: Arial, Helvetica, sans-serif;
+    outline: none;
+    margin-bottom: 24px;
+    -webkit-appearance: none;
+  }
+  input[type="date"]:focus { border-color: #5a7d9a; }
+
+  .slots-group { margin-bottom: 20px; }
+  .slots-title {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    color: #5a7d9a;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .slots {
+    display: grid;
+    gap: 8px;
+  }
+  .slots.matin { grid-template-columns: repeat(3, 1fr); }
+  .slots.aprem  { grid-template-columns: repeat(4, 1fr); }
+
+  .slot {
+    padding: 12px 0;
+    text-align: center;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    border: 2px solid transparent;
+    background: #eef3f7;
+    color: #1a2535;
+    transition: background 0.15s, color 0.15s;
+    user-select: none;
+  }
+  .slot:hover { background: #d8e8f4; }
+  .slot.selected { background: #5a7d9a; color: #ffffff; border-color: #5a7d9a; }
+
+  .error {
+    font-size: 12px;
+    color: #c0392b;
+    margin-bottom: 16px;
+    display: none;
+  }
+  .btn {
+    display: block;
+    width: 100%;
+    padding: 15px;
+    background: #5a7d9a;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    text-align: center;
+    cursor: pointer;
+    border: none;
+    font-family: Arial, Helvetica, sans-serif;
+    margin-top: 24px;
+    transition: background 0.15s;
+  }
+  .btn:hover { background: #4a6a80; }
+
+  .confirmation {
+    display: none;
+    text-align: center;
+    padding: 40px 32px;
+  }
+  .confirmation .check {
+    font-size: 48px;
+    margin-bottom: 16px;
+  }
+  .confirmation h2 {
+    font-size: 20px;
+    font-weight: 700;
+    color: #111820;
+    margin-bottom: 10px;
+  }
+  .confirmation p {
+    font-size: 14px;
+    color: #3d4f5d;
+    line-height: 1.6;
+  }
+
+  .footer {
+    background: #1a2535;
+    padding: 20px 32px;
+    text-align: center;
+  }
+  .footer p {
+    color: #4a6070;
+    font-size: 11px;
+    line-height: 1.6;
+  }
+  .footer strong { color: #5a7d9a; }
+</style>
+</head>
+<body>
+<div class="card">
+  <img class="hero" src="https://swn6h.mjt.lu/img2/swn6h/58166a83-8649-45a1-bb21-4f4107bba9a0/content" alt="Terres d'Asgard">
+
+  <div class="content" id="form-section">
+    <p class="label">Visite privée · Sur rendez-vous</p>
+    <h1>Choisissez votre créneau</h1>
+    <p class="subtitle">Pierre-Antoine Bescond vous accueille sur place pour une visite des appartements disponibles à Terres d'Asgard – Saint-Gilles-Croix-de-Vie.</p>
+
+    <p class="field-label">Date souhaitée</p>
+    <input type="date" id="rdv-date" min="">
+
+    <div class="slots-group">
+      <p class="slots-title">Matin</p>
+      <div class="slots matin">
+        <div class="slot" onclick="selectSlot(this, '9h00')">9h00</div>
+        <div class="slot" onclick="selectSlot(this, '10h00')">10h00</div>
+        <div class="slot" onclick="selectSlot(this, '11h00')">11h00</div>
+      </div>
+    </div>
+
+    <div class="slots-group">
+      <p class="slots-title">Après-midi</p>
+      <div class="slots aprem">
+        <div class="slot" onclick="selectSlot(this, '14h00')">14h00</div>
+        <div class="slot" onclick="selectSlot(this, '15h00')">15h00</div>
+        <div class="slot" onclick="selectSlot(this, '16h00')">16h00</div>
+        <div class="slot" onclick="selectSlot(this, '17h00')">17h00</div>
+      </div>
+    </div>
+
+    <p class="error" id="error-msg">Merci de choisir une date et un créneau horaire.</p>
+
+    <button class="btn" onclick="confirmer()">Confirmer ma demande de visite</button>
+  </div>
+
+  <div class="confirmation" id="confirmation-section">
+    <div class="check">✔</div>
+    <h2>Demande envoyée !</h2>
+    <p>Votre messagerie s'est ouverte avec un email pré-rempli à destination de Pierre-Antoine.<br><br>Si elle ne s'est pas ouverte, écrivez directement à :<br><strong>pa.bescond@opus-groupe.com</strong></p>
+  </div>
+
+  <div class="footer">
+    <p><strong>TERRES D'ASGARD</strong> · Saint-Gilles-Croix-de-Vie<br>by Opus Groupe · Documents non contractuels</p>
+  </div>
+</div>
+
+<script>
+  // Date minimum = aujourd'hui
+  var today = new Date().toISOString().split('T')[0];
+  document.getElementById('rdv-date').setAttribute('min', today);
+
+  var selectedSlot = '';
+
+  function selectSlot(el, time) {
+    document.querySelectorAll('.slot').forEach(function(s) {
+      s.classList.remove('selected');
+    });
+    el.classList.add('selected');
+    selectedSlot = time;
+  }
+
+  function confirmer() {
+    var date = document.getElementById('rdv-date').value;
+    var err = document.getElementById('error-msg');
+
+    if (!date && !selectedSlot) {
+      err.textContent = 'Merci de choisir une date et un créneau horaire.';
+      err.style.display = 'block';
+      return;
+    }
+    if (!date) {
+      err.textContent = 'Merci de choisir une date.';
+      err.style.display = 'block';
+      return;
+    }
+    if (!selectedSlot) {
+      err.textContent = 'Merci de choisir un créneau horaire.';
+      err.style.display = 'block';
+      return;
+    }
+    err.style.display = 'none';
+
+    var parts = date.split('-');
+    var dateFormatee = parts[2] + '/' + parts[1] + '/' + parts[0];
+
+    var sujet = encodeURIComponent("Demande de visite – Terres d'Asgard – " + dateFormatee + " à " + selectedSlot);
+    var corps = encodeURIComponent(
+      "Bonjour Pierre-Antoine,\n\n" +
+      "Je souhaite prendre rendez-vous pour visiter les appartements disponibles à Terres d'Asgard.\n\n" +
+      "Date souhaitée : " + dateFormatee + "\n" +
+      "Heure souhaitée : " + selectedSlot + "\n\n" +
+      "Cordialement"
+    );
+
+    window.location.href = 'mailto:pa.bescond@opus-groupe.com?subject=' + sujet + '&body=' + corps;
+
+    // Afficher confirmation après délai
+    setTimeout(function() {
+      document.getElementById('form-section').style.display = 'none';
+      document.getElementById('confirmation-section').style.display = 'block';
+    }, 1000);
+  }
+</script>
+</body>
+</html>
